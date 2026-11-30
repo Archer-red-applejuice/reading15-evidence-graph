@@ -1,0 +1,19 @@
+{
+  "case_id": "SYNTHETIC-NOT-REAL-RESEARCH",
+  "title": "Synthetic study of Toy Alloy A (root metadata belongs only to primary)",
+  "doi": "10.0000/synthetic-primary",
+  "authors": ["Fictional Author One"],
+  "output_contract": {
+    "required": [
+      "case_id",
+      "status",
+      "main_result",
+      "sources",
+      "uncertainty",
+      "change_log",
+      "verification",
+      "output_contract",
+      "provenance_note"
+    ]
+  }
+}
