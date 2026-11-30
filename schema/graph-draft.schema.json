@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/reading15/graph-draft.schema.json",
+  "title": "Reading15 evidence-bound literature graph draft",
+  "description": "Machine-oriented interface schema only. It contains no scientific answer data.",
+  "type": "object",
+  "required": ["nodes", "edges"],
+  "additionalProperties": true,
+  "properties": {
+    "case_id": {"type": ["string", "null"]},
+    "status": {"enum": ["complete", "partial", "blocked", "success"]},
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "change_log": {"type": "array", "items": {"type": "string"}},
+    "nodes": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/node"}
+    },
+    "edges": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/edge"}
+    },
+    "merge_decisions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/mergeDecision"}
+    },
+    "non_merge": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/nonMerge"}
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description"],
+        "properties": {
+          "nodes_or_edges": {"type": "array", "items": {"type": "string"}},
+          "kind": {"type": "string"},
+          "description": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": true
+      }
+    },
+    "queries": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/query"}
+    },
+    "output_contract": true
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["source_id", "paragraph_id", "quote"],
+      "additionalProperties": true,
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "paragraph_id": {"type": "string", "minLength": 1},
+        "quote": {"type": "string", "minLength": 1},
+        "note": {"type": "string"}
+      }
+    },
+    "surfaceForm": {
+      "type": "object",
+      "required": ["form", "source_id"],
+      "additionalProperties": true,
+      "properties": {
+        "form": {"type": "string", "minLength": 1},
+        "source_id": {"type": "string", "minLength": 1},
+        "paragraph_id": {"type": "string"}
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["draft_id", "label", "entity_type", "evidence"],
+      "additionalProperties": true,
+      "properties": {
+        "draft_id": {"type": "string", "minLength": 1},
+        "stable_key": {"type": "string", "description": "Optional explicit identity key; use only with established identity."},
+        "label": {"type": "string", "minLength": 1},
+        "canonical_form": {"type": "string"},
+        "entity_type": {"type": "string", "minLength": 1},
+        "scope": {"type": "string", "description": "concept or a source-scoped kind such as physical_sample, model_instance, dataset, condition or result."},
+        "source_id": {"type": "string"},
+        "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "surface_forms": {"type": "array", "items": {"$ref": "#/$defs/surfaceForm"}},
+        "attributes": {"type": "object"},
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "substantive": {"type": "boolean", "default": true}
+      }
+    },
+    "condition": {
+      "oneOf": [
+        {"type": "string"},
+        {
+          "type": "object",
+          "required": ["text"],
+          "properties": {
+            "text": {"type": "string"},
+            "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "required": ["draft_id", "subject", "relation", "object", "direction", "assertion", "evidence"],
+      "additionalProperties": true,
+      "properties": {
+        "draft_id": {"type": "string", "minLength": 1},
+        "stable_key": {"type": "string"},
+        "subject": {"type": "string", "description": "A node draft_id, or a previous stable Nxxxx ID for delta updates."},
+        "object": {"type": "string", "description": "A node draft_id, or a previous stable Nxxxx ID for delta updates."},
+        "relation": {"type": "string", "minLength": 1},
+        "direction": {"const": "subject_to_object"},
+        "conditions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/condition"},
+          "default": []
+        },
+        "assertion": {"enum": ["author_reported", "reported_by_others", "speculative"]},
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "substantive": {"type": "boolean", "default": true}
+      }
+    },
+    "mergeDecision": {
+      "type": "object",
+      "required": ["candidates", "basis", "confidence", "decision"],
+      "additionalProperties": true,
+      "properties": {
+        "decision_id": {"type": "string"},
+        "candidates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"type": "string"},
+          "description": "Node draft_id references; never combine physical/model/data/result instances across papers."
+        },
+        "basis": {"type": "string", "minLength": 3, "description": "Alias/definitional evidence, not merely 'same name'."},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "decision": {"enum": ["merge", "non_merge"]}
+      }
+    },
+    "nonMerge": {
+      "type": "object",
+      "required": ["candidates", "basis", "confidence"],
+      "additionalProperties": true,
+      "properties": {
+        "candidates": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "basis": {"type": "string", "minLength": 3},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "kind": {"type": "string"}
+      }
+    },
+    "query": {
+      "type": "object",
+      "required": ["query_id", "type", "parameters"],
+      "additionalProperties": true,
+      "properties": {
+        "query_id": {"type": "string"},
+        "description": {"type": "string"},
+        "type": {"enum": ["node", "entity", "relation", "edge", "neighbors", "neighbours", "neighbor", "path", "evidence"]},
+        "parameters": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "node_id": {"type": "string"},
+            "label": {"type": "string"},
+            "name": {"type": "string"},
+            "query": {"type": "string"},
+            "relation": {"type": "string"},
+            "predicate": {"type": "string"},
+            "subject": {"type": "string"},
+            "object": {"type": "string"},
+            "hops": {"type": "integer", "minimum": 1, "maximum": 6},
+            "direction": {"enum": ["any", "in", "out", "incoming", "outgoing"]},
+            "from": {"type": "string"},
+            "to": {"type": "string"},
+            "max_hops": {"type": "integer", "minimum": 0, "maximum": 8},
+            "directed": {"type": "boolean"},
+            "target_id": {"type": "string"},
+            "target_type": {"enum": ["node", "edge"]}
+          }
+        }
+      }
+    }
+  }
+}
