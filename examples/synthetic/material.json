@@ -1,0 +1,21 @@
+{
+  "notice": "SYNTHETIC aggregate duplicate used to exercise recursive discovery and deduplication.",
+  "papers": [
+    {
+      "source_id": "synthetic-p1",
+      "role": "primary",
+      "paragraphs": [
+        {"paragraph_id": "s1-p1", "text": "We introduce Flash Screening (FS), a fictional operation that ranks toy candidates by the same invented rule in both fixture papers. We apply FS to Sample X under condition C1."},
+        {"paragraph_id": "s1-p2", "text": "In our entirely synthetic experiment, Sample X reached 10 arbitrary units under condition C1."}
+      ]
+    },
+    {
+      "source_id": "synthetic-p2",
+      "role": "secondary",
+      "paragraphs": [
+        {"paragraph_id": "s2-p1", "text": "Flash Screening is the fictional operation that ranks toy candidates by the same invented rule in both fixture papers. Our independent study applies Flash Screening to Sample X under condition C2."},
+        {"paragraph_id": "s2-p2", "text": "In our separate synthetic experiment, Sample X reached 20 arbitrary units under condition C2."}
+      ]
+    }
+  ]
+}
