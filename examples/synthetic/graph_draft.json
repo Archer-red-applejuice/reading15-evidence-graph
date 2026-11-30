@@ -1,0 +1,160 @@
+{
+  "notice": "SYNTHETIC fictional interface example; not a real scientific result or official case answer.",
+  "case_id": "SYNTHETIC-NOT-REAL-RESEARCH",
+  "status": "complete",
+  "provenance_note": "All names, claims and values are synthetic interface fixtures. Quotes are checked against the bundled fictional sources.",
+  "nodes": [
+    {
+      "draft_id": "method_full",
+      "label": "Flash Screening",
+      "entity_type": "method",
+      "scope": "concept",
+      "aliases": [],
+      "surface_forms": [{"form": "Flash Screening", "source_id": "synthetic-p1", "paragraph_id": "s1-p1"}],
+      "evidence": [{"source_id": "synthetic-p1", "paragraph_id": "s1-p1", "quote": "We introduce Flash Screening (FS), a fictional operation that ranks toy candidates by the same invented rule in both fixture papers."}]
+    },
+    {
+      "draft_id": "method_alias",
+      "label": "FS",
+      "canonical_form": "Flash Screening",
+      "entity_type": "method",
+      "scope": "concept",
+      "surface_forms": [{"form": "FS", "source_id": "synthetic-p1", "paragraph_id": "s1-p1"}],
+      "evidence": [{"source_id": "synthetic-p1", "paragraph_id": "s1-p1", "quote": "Flash Screening (FS)"}]
+    },
+    {
+      "draft_id": "method_secondary",
+      "label": "Flash Screening",
+      "entity_type": "method",
+      "scope": "concept",
+      "surface_forms": [{"form": "Flash Screening", "source_id": "synthetic-p2", "paragraph_id": "s2-p1"}],
+      "evidence": [{"source_id": "synthetic-p2", "paragraph_id": "s2-p1", "quote": "Flash Screening is the fictional operation that ranks toy candidates by the same invented rule in both fixture papers."}]
+    },
+    {
+      "draft_id": "sample_primary",
+      "label": "Sample X",
+      "entity_type": "physical_sample",
+      "scope": "physical_sample",
+      "source_id": "synthetic-p1",
+      "surface_forms": [{"form": "Sample X", "source_id": "synthetic-p1", "paragraph_id": "s1-p1"}],
+      "attributes": {"condition": "C1"},
+      "evidence": [{"source_id": "synthetic-p1", "paragraph_id": "s1-p1", "quote": "We apply FS to Sample X under condition C1."}]
+    },
+    {
+      "draft_id": "sample_secondary",
+      "label": "Sample X",
+      "entity_type": "physical_sample",
+      "scope": "physical_sample",
+      "source_id": "synthetic-p2",
+      "surface_forms": [{"form": "Sample X", "source_id": "synthetic-p2", "paragraph_id": "s2-p1"}],
+      "attributes": {"condition": "C2"},
+      "evidence": [{"source_id": "synthetic-p2", "paragraph_id": "s2-p1", "quote": "Our independent study applies Flash Screening to Sample X under condition C2."}]
+    },
+    {
+      "draft_id": "result_primary",
+      "label": "10 arbitrary units under C1",
+      "entity_type": "numerical_result",
+      "scope": "result",
+      "source_id": "synthetic-p1",
+      "surface_forms": [{"form": "10 arbitrary units under condition C1", "source_id": "synthetic-p1", "paragraph_id": "s1-p2"}],
+      "evidence": [{"source_id": "synthetic-p1", "paragraph_id": "s1-p2", "quote": "Sample X reached 10 arbitrary units under condition C1."}]
+    },
+    {
+      "draft_id": "result_secondary",
+      "label": "20 arbitrary units under C2",
+      "entity_type": "numerical_result",
+      "scope": "result",
+      "source_id": "synthetic-p2",
+      "surface_forms": [{"form": "20 arbitrary units under condition C2", "source_id": "synthetic-p2", "paragraph_id": "s2-p2"}],
+      "evidence": [{"source_id": "synthetic-p2", "paragraph_id": "s2-p2", "quote": "Sample X reached 20 arbitrary units under condition C2."}]
+    }
+  ],
+  "edges": [
+    {
+      "draft_id": "edge_primary_use",
+      "subject": "method_full",
+      "relation": "applied_to",
+      "object": "sample_primary",
+      "direction": "subject_to_object",
+      "conditions": [{"text": "condition C1"}],
+      "assertion": "author_reported",
+      "evidence": [{"source_id": "synthetic-p1", "paragraph_id": "s1-p1", "quote": "We apply FS to Sample X under condition C1."}]
+    },
+    {
+      "draft_id": "edge_secondary_use",
+      "subject": "method_secondary",
+      "relation": "applied_to",
+      "object": "sample_secondary",
+      "direction": "subject_to_object",
+      "conditions": [{"text": "condition C2"}],
+      "assertion": "author_reported",
+      "evidence": [{"source_id": "synthetic-p2", "paragraph_id": "s2-p1", "quote": "Our independent study applies Flash Screening to Sample X under condition C2."}]
+    },
+    {
+      "draft_id": "edge_primary_result",
+      "subject": "sample_primary",
+      "relation": "has_result",
+      "object": "result_primary",
+      "direction": "subject_to_object",
+      "conditions": [{"text": "condition C1"}],
+      "assertion": "author_reported",
+      "evidence": [{"source_id": "synthetic-p1", "paragraph_id": "s1-p2", "quote": "Sample X reached 10 arbitrary units under condition C1."}]
+    },
+    {
+      "draft_id": "edge_secondary_result",
+      "subject": "sample_secondary",
+      "relation": "has_result",
+      "object": "result_secondary",
+      "direction": "subject_to_object",
+      "conditions": [{"text": "condition C2"}],
+      "assertion": "author_reported",
+      "evidence": [{"source_id": "synthetic-p2", "paragraph_id": "s2-p2", "quote": "Sample X reached 20 arbitrary units under condition C2."}]
+    }
+  ],
+  "merge_decisions": [
+    {
+      "decision_id": "synthetic-alias-decision",
+      "candidates": ["method_full", "method_alias"],
+      "basis": "The primary paragraph explicitly defines the parenthetical abbreviation Flash Screening (FS).",
+      "confidence": "high",
+      "decision": "merge"
+    },
+    {
+      "decision_id": "synthetic-concept-decision",
+      "candidates": ["method_full", "method_secondary"],
+      "basis": "Both independent fictional paragraphs give the identical definitional operation and explicitly refer to the same invented fixture rule.",
+      "confidence": "high",
+      "decision": "merge"
+    },
+    {
+      "decision_id": "synthetic-reject-sample-merge",
+      "candidates": ["sample_primary", "sample_secondary"],
+      "basis": "Same surface name only; physical samples belong to independent synthetic experiments.",
+      "confidence": "high",
+      "decision": "non_merge"
+    }
+  ],
+  "non_merge": [
+    {
+      "candidates": ["sample_primary", "sample_secondary"],
+      "basis": "Same name does not identify one physical sample across independent papers; C1 and C2 remain distinct.",
+      "confidence": "high",
+      "kind": "different_physical_sample"
+    }
+  ],
+  "conflicts": [
+    {
+      "nodes_or_edges": ["result_primary", "result_secondary"],
+      "kind": "different_value_and_condition",
+      "description": "SYNTHETIC values 10 and 20 arbitrary units remain separate because sources and conditions differ."
+    }
+  ],
+  "queries": [
+    {"query_id": "q-method", "description": "Find the aligned fictional method", "type": "node", "parameters": {"label": "Flash Screening"}},
+    {"query_id": "q-applications", "description": "Find directed fictional applications", "type": "relation", "parameters": {"relation": "applied_to"}},
+    {"query_id": "q-neighbors", "description": "Inspect primary fictional sample neighbors", "type": "neighbors", "parameters": {"node_id": "N0004", "hops": 1, "direction": "any"}},
+    {"query_id": "q-evidence", "description": "Backlookup evidence for first edge", "type": "evidence", "parameters": {"target_id": "E0001", "target_type": "edge"}}
+  ],
+  "uncertainty": ["These are deliberately fictional examples, not scientific findings."],
+  "change_log": ["Created a synthetic two-source interface demonstration; no official case data used."]
+}
