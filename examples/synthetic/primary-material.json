@@ -1,0 +1,25 @@
+{
+  "notice": "SYNTHETIC: fictional scientific text for software demonstration only.",
+  "source_id": "synthetic-p1",
+  "role": "primary",
+  "doi": "10.0000/synthetic-primary",
+  "title": "Synthetic study of Toy Alloy A",
+  "authors": ["Fictional Author One"],
+  "article": {
+    "body": {
+      "sec": {
+        "title": "Synthetic Methods",
+        "p": [
+          {
+            "@id": "s1-p1",
+            "#text": "We introduce Flash Screening (FS), a fictional operation that ranks toy candidates by the same invented rule in both fixture papers. We apply FS to Sample X under condition C1."
+          },
+          {
+            "@id": "s1-p2",
+            "#text": "In our entirely synthetic experiment, Sample X reached 10 arbitrary units under condition C1."
+          }
+        ]
+      }
+    }
+  }
+}
