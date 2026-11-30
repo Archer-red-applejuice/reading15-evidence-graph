@@ -1,0 +1,8 @@
+{
+  "notice": "SYNTHETIC query definitions only; results must be produced by executing the script.",
+  "queries": [
+    {"query_id": "synthetic-node", "description": "Locate fictional Flash Screening", "type": "node", "parameters": {"label": "Flash Screening"}},
+    {"query_id": "synthetic-relation", "description": "Find fictional applied_to relations", "type": "relation", "parameters": {"relation": "applied_to"}},
+    {"query_id": "synthetic-neighbors", "description": "Neighbors of the primary Sample X", "type": "neighbors", "parameters": {"label": "Sample X", "hops": 1, "direction": "any"}}
+  ]
+}
