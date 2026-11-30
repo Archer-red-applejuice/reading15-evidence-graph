@@ -1,0 +1,25 @@
+{
+  "description": "SYNTHETIC interface fixture; hashes and science are fictional, not real paper metadata.",
+  "papers": [
+    {
+      "source_id": "synthetic-p1",
+      "role": "primary",
+      "material_file": "primary-material.json",
+      "doi": "10.0000/synthetic-primary",
+      "title": "Synthetic study of Toy Alloy A",
+      "authors": ["Fictional Author One"],
+      "source_hash": "synthetic-hash-primary-not-a-real-digest",
+      "license": "CC0-1.0 synthetic fixture"
+    },
+    {
+      "source_id": "synthetic-p2",
+      "role": "secondary",
+      "material_file": "secondary-material.json",
+      "doi": "10.0000/synthetic-secondary",
+      "title": "Independent synthetic study of Toy Alloy B",
+      "authors": ["Fictional Author Two"],
+      "source_hash": "synthetic-hash-secondary-not-a-real-digest",
+      "license": "CC0-1.0 synthetic fixture"
+    }
+  ]
+}
