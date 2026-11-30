@@ -1,0 +1,20 @@
+{
+  "notice": "SYNTHETIC: a second independent fictional source, not another format of the primary.",
+  "source_id": "synthetic-p2",
+  "role": "secondary",
+  "doi": "10.0000/synthetic-secondary",
+  "title": "Independent synthetic study of Toy Alloy B",
+  "authors": ["Fictional Author Two"],
+  "paragraphs": [
+    {
+      "paragraph_id": "s2-p1",
+      "text": "Flash Screening is the fictional operation that ranks toy candidates by the same invented rule in both fixture papers. Our independent study applies Flash Screening to Sample X under condition C2.",
+      "section": "Synthetic Methods"
+    },
+    {
+      "paragraph_id": "s2-p2",
+      "text": "In our separate synthetic experiment, Sample X reached 20 arbitrary units under condition C2.",
+      "section": "Synthetic Results"
+    }
+  ]
+}
